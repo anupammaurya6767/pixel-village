@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=VT323&display=swap');
+
+:root {
+	font-family: 'Oxanium', 'Segoe UI', sans-serif;
+	color: #1f2937;
+	background: #f7f3e8;
+	--v-bg-top: #d8efe3;
+	--v-bg-mid: #f7f0df;
+	--v-bg-bottom: #f8f6ee;
+	--v-card: #fffaf0;
+	--v-border: rgba(142, 111, 56, 0.26);
+	--v-text: #2c2115;
+}
+
+html,
+body,
+#root {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+body {
+	overflow: hidden;
+	background:
+		radial-gradient(circle at 12% 18%, rgba(252, 211, 77, 0.26), transparent 38%),
+		radial-gradient(circle at 84% 10%, rgba(74, 222, 128, 0.28), transparent 30%),
+		linear-gradient(180deg, var(--v-bg-top) 0%, var(--v-bg-mid) 52%, var(--v-bg-bottom) 100%);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+canvas {
+	display: block;
+}
+
+.font-title {
+	font-family: 'VT323', monospace;
+	letter-spacing: 0.04em;
+}
+
+.village-shell {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 330px;
+	gap: 14px;
+	width: 100vw;
+	height: 100vh;
+	padding: 12px;
+}
+
+.village-canvas-frame {
+	display: flex;
+	flex-direction: column;
+	border-radius: 22px;
+	overflow: hidden;
+	border: 1px solid var(--v-border);
+	background: linear-gradient(180deg, rgba(252, 249, 241, 0.88) 0%, rgba(238, 246, 229, 0.82) 80%);
+	box-shadow:
+		0 16px 35px rgba(77, 79, 59, 0.15),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.58);
+}
+
+.village-titlebar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 18px;
+	border-bottom: 1px solid rgba(180, 153, 101, 0.34);
+	background:
+		linear-gradient(90deg, rgba(248, 204, 130, 0.42) 0%, rgba(178, 228, 176, 0.38) 45%, rgba(191, 219, 254, 0.35) 100%),
+		repeating-linear-gradient(
+			90deg,
+			rgba(255, 255, 255, 0.14) 0,
+			rgba(255, 255, 255, 0.14) 2px,
+			transparent 2px,
+			transparent 8px
+		);
+}
+
+.village-canvas-wrap {
+	flex: 1;
+	min-height: 0;
+	background:
+		linear-gradient(0deg, rgba(32, 53, 21, 0.06), rgba(32, 53, 21, 0.06)),
+		repeating-linear-gradient(
+			45deg,
+			rgba(69, 95, 56, 0.04) 0,
+			rgba(69, 95, 56, 0.04) 6px,
+			transparent 8px,
+			transparent 16px
+		);
+}
+
+.village-footnote {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 14px;
+	font-size: 12px;
+	color: rgba(66, 45, 20, 0.8);
+	border-top: 1px solid rgba(142, 111, 56, 0.2);
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), rgba(239, 246, 218, 0.5));
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.village-footnote-dot {
+	width: 4px;
+	height: 4px;
+	border-radius: 999px;
+	background: rgba(146, 64, 14, 0.55);
+	flex: 0 0 auto;
+}
+
+.village-sidebar-wrap {
+	border-radius: 22px;
+	border: 1px solid rgba(180, 153, 101, 0.4);
+	overflow: hidden;
+	background:
+		linear-gradient(180deg, rgba(253, 249, 239, 0.94) 0%, rgba(244, 236, 218, 0.95) 100%),
+		radial-gradient(circle at 12% -20%, rgba(148, 163, 184, 0.12), transparent 45%);
+	box-shadow:
+		0 10px 26px rgba(120, 102, 72, 0.16),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.74);
+}
+
+.village-sidebar-wrap,
+.village-canvas-frame {
+	backdrop-filter: blur(2px);
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: rgba(148, 163, 184, 0.15);
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(120, 102, 72, 0.45);
+	border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(120, 102, 72, 0.64);
+}
+
+@media (max-width: 1080px) {
+	.village-shell {
+		grid-template-columns: 1fr;
+		grid-template-rows: 1fr minmax(280px, 38vh);
+		gap: 10px;
+		padding: 10px;
+	}
+
+	.village-footnote {
+		display: none;
+	}
+}

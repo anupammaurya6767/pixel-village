@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: village-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: village
+      POSTGRES_USER: village_user
+      POSTGRES_PASSWORD: agentsvillage
+    ports:
+      - "5432:5432"
+    volumes:
+      - village_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U village_user -d village"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: village-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - village_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  village_postgres_data:
+  village_redis_data:

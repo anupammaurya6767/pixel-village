@@ -1,0 +1,46 @@
+# Environment — NEVER commit
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+
+# GCP service account keys — NEVER commit
+*-key.json
+*-sa-key.json
+
+# Logs
+logs/
+*.log
+nohup.out
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agent workspaces (generated runtime data)
+workspaces/
+
+# Build artifacts
+.code-review-graph/
+.aider*
+.claude/
+.mcp.json
